@@ -15,6 +15,11 @@ async function newTask() {
   channel.sendToQueue(queue, Buffer.from(message), { persistent: true });
 
   console.log('Sent:', message);
+
+  setTimeout(function () {
+    connection.close();
+    process.exit(0);
+  }, 500);
 }
 
 newTask();

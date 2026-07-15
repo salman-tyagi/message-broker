@@ -20,9 +20,10 @@ async function worker() {
 
       setTimeout(() => {
         console.log('Done');
+        channel.ack(message);
       }, seconds * 1000);
     },
-    { noAck: true },
+    { noAck: false },
   );
 }
 
