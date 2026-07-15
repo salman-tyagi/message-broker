@@ -11,6 +11,10 @@ async function worker() {
     arguments: { 'x-queue-type': 'quorum' },
   });
 
+  // To distribute message equally if any other consumer is free
+  // By-default uses Robin-Round mechanism (distributes messages one by one on each worker)
+  channel.prefetch(1);
+
   channel.consume(
     queue,
     message => {
